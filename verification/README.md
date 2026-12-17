@@ -5,6 +5,7 @@ With Python 3.11 or later, install the pinned numerical dependencies and run:
 ```bash
 python3 -m pip install -r verification/requirements.txt
 python3 verification/check_science.py
+python3 verification/check_pauli_stein.py
 ```
 
 The script uses a fixed random seed and writes [results.json](results.json), including both verification scripts' SHA-256 hashes, actual package versions, numerical errors, and the precise scope of the checks. Assertions stop execution when a claimed identity or inequality fails; a failed run does not overwrite the preceding successful result file.
@@ -28,3 +29,7 @@ The quantum cases use one through four copies where the dimensions remain small.
 [The rational checks](check_adaptive_qubit.py) enclose the two divergences in the [pure-qubit bandit](../science/examples.md#a-qubit-bandit-with-a-strict-converse-improvement) using explicit series remainders and a convex tangent. They also compare the joint SWAP measurement probability with the effective one-arm probability in the [three-round stopped example](../science/examples.md#three-round-stopped-measurement). Both calculations use exact rational arithmetic until displaying decimals.
 
 The written arguments establish the universal [certification](../science/certification.md), [block measurement](../science/block_measurements.md) and [adaptive regret](../science/adaptive_regret.md) results. The calculations here exercise finite examples and selected proof identities.
+
+## Incompatible-reward checks
+
+Run `python3 verification/check_pauli_stein.py` separately. It directly builds Pauli operators and the Bell eigenbasis on one, two and three qubits and exercises 960 cases of the log-ratio and Bell/marginal inequalities at four biases, including exact and perturbed Bell vectors and random pure effects. It additionally checks 45 non-Bell-diagonal mixed effects, the commuting-line partition over three small binary fields, the sufficient Bell region and a contrasting small-bias regime in which one-copy readout beats Bell's exponent. It should report four passing lines. These tests are independent of the original `check_science.py` result manifest; they do not purport to compute large-dimensional optimal POVMs or asymptotic rates by numerical extrapolation. The [written proof](../science/incompatible_rewards.md) establishes the exact exponent and its scope.
