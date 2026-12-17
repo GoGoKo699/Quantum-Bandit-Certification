@@ -8,6 +8,7 @@ Result: At fixed finite dimension and an interior threshold above the null mean,
 - Complete support-aware certification proof and endpoints: science/certification.md
 - Exact measured-divergence witness and regularized mixture entropy: science/modular_mixtures.md
 - Fixed-block common-measurement theorem and repetition proof: science/block_measurements.md
+- Incompatible-reward certification, exact strong one-copy/pair-region exponents, Bell receiver and unlimited collective endpoint: science/incompatible_rewards.md
 - Adaptive regret theorem, stopped effect, finite cover and pinching: science/adaptive_regret.md
 - Fixed-copy and two-arm qubit examples: science/examples.md
 - Scientific meaning and limits for learning: science/interpretation.md
@@ -20,5 +21,7 @@ Result: At fixed finite dimension and an interior threshold above the null mean,
 - Complete worked tutorial: learning/TUTORIAL.md
 - Selected Watrous2018 source bridge, notation and verified sections: learning/WATROUS_BRIDGE.md
 - Exactly30 project-intrinsic milestones (12 background,18 narrative): learning/MILESTONES.md
+
+With null I/d and a hidden improving Pauli reward from a known complete menu, define K(a)=-ln(1-a^2)/2. The optimal one-copy adaptive exponent is K(a)/(d+1), unrestricted collective K(a), and arbitrary adaptive reset pair blocks are solved at K(a^2)/2 for d>=8(1+a^2)^2/[a^2(1-a^2)^2]. Bell readout itself attains K(a^2)/2 for all d,a; its optimality elsewhere is not claimed. This is certification, not a regret theorem with hidden rewards.
 
 Keep these distinctions: known-null certification versus unknown-arm learning; shared-phase mixtures of IID alternatives versus per-copy drift; max-min common measurement versus min-max pairwise measurement; a leading error exponent versus equal finite-sample risks. Read proof qualifiers before transferring a theorem to another model.

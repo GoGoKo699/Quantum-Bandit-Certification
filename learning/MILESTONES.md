@@ -1,13 +1,13 @@
 # Thirty milestones for quantum bandit certification and regret
 
-This is the project's common understanding map. Its 30 targets depend on the scientific contribution, with **12 background milestones** followed by **18 narrative milestones**. The background connects physical specimens and measurements to the statistical and operator framework. The narrative develops the shared-phase witnesses and uses them for collective certification, fixed-block information, and adaptive regret. Both phases end with an integrated account.
+This is the project's common understanding map. Its 30 targets depend on the scientific contribution, with **12 background milestones** followed by **18 narrative milestones**. The background connects physical specimens and measurements to the statistical and operator framework. The narrative develops the shared-phase witnesses and uses them for collective certification, fixed-block information, the incompatible-reward boundary, and adaptive regret. Both phases end with an integrated account.
 
 The sole educational anchor is John Watrous, *The Theory of Quantum Information* (2018), using the author's standard-layout manuscript linked from the [author's book page](https://jhwatrous.github.io/books-and-courses.html). Chapter and section numbers below refer to that version. The book uses base-two logarithms; the project uses natural logarithms, so a book divergence is multiplied by $`\log 2`$ to express the same quantity in nats. Watrous supplies foundations; the project supplies the composite-family quantifiers, certification proof, and reduction to adaptive regret where indicated. Primary research attribution is maintained in the [related-work account](../references/RELATED_WORK.md). The [anchor bridge](WATROUS_BRIDGE.md) explains the translation between the textbook and these project statements.
 
 | Phase | IDs | Integrating endpoint |
 | --- | --- | --- |
 | Background and preliminaries | M01–M12 | A complete operational specification of the known-null uniform task |
-| Narrative and contribution | M13–M30 | One connected explanation of the witnesses, fixed-sample theorem, and adaptive regret law |
+| Narrative and contribution | M13–M30 | One connected explanation of the witnesses, fixed-sample theorem, incompatible-reward boundary, and adaptive regret law |
 
 ## Background and preliminaries
 
@@ -213,21 +213,21 @@ The sole educational anchor is John Watrous, *The Theory of Quantum Information*
 - **Conceptual connection:** The expression optimized over IID mixtures differs from the pointwise Umegaki distance to one alternative, which may remain strictly larger.
 - **Source pointers:** Watrous, Chapter 5, §§5.2.1–5.2.3 and Chapter 4 for the entropy and channel foundations; the finite-copy sandwich and inherited composite framework are in [modular mixtures — Umegaki sandwich](../science/modular_mixtures.md#the-umegaki-sandwich-and-its-limit); [examples — apparent advantage](../science/examples.md#where-the-apparent-collective-advantage-goes).
 
-### M26 — Why every fixed collective block has the same value
+### M26 — Fixed-block equality and hidden improving rewards
 
 - **Central question:** How would one apparently better finite block produce an impossible full certificate?
-- **Understanding target:** Fix a block and its finite-outcome POVM, repeat it independently, and explain how the resulting compact classical family would violate certification if its per-copy worst-case KL value exceeded $`K`$. Keep fixed-block value, pointwise envelope, and optimization order distinct.
+- **Understanding target:** Fix a block and its finite-outcome POVM, repeat it independently, and explain how the resulting compact classical family would violate certification if its per-copy worst-case KL value exceeded $`K`$. Keep fixed-block value, pointwise envelope, and optimization order distinct. For a known maximally mixed null but an unknown improving Pauli from a supplied menu, explain why the alternative family is a union of halfspaces and how the one-copy Pauli Parseval/likelihood bound and commuting partition yield an exact different confidence exponent.
 - **Dependencies and story role:** Uses M04, M08–M09, M23–M25. It transfers the established certification result to a separate operational information game.
-- **Conceptual connection:** Repetition supplies the missing bridge. A direct inference from divergence to a mixture to divergence to one component would be invalid.
-- **Source pointers:** Watrous, Chapter 2, §2.3, Chapter 1, §1.2, and Chapter 5, §5.1; [block measurements](../science/block_measurements.md); [model — exact finite-block value](../science/model.md#exact-finite-block-information-value).
+- **Conceptual connection:** Repetition supplies the missing bridge. A direct inference from divergence to a mixture to divergence to one component would be invalid. The union certificate uses a different mixture witness and achieves a different exponent; it is not a counterexample to the one-known-reward theorem.
+- **Source pointers:** Watrous, Chapter 2, §2.3, Chapter 1, §1.2, and Chapter 5, §5.1; [block measurements](../science/block_measurements.md); [model — exact finite-block value](../science/model.md#exact-finite-block-information-value); [one-copy likelihood bound](../science/incompatible_rewards.md#one-copy-pointwise-likelihood-bound); [commuting partition and test](../science/incompatible_rewards.md#achieving-the-one-copy-rate).
 
-### M27 — Null support, threshold endpoints, and exact zero error
+### M27 — Error boundaries and the coherent pair receiver
 
 - **Central question:** Which changes of regime are covered by the theorem, and which change the testing problem itself?
-- **Understanding target:** Explain why pure and zero-population nulls remain covered in the nontrivial regime, why a feasible null gives exponent zero, why a strict top-eigenspace threshold gives infinite exponent, and why empty alternatives or exact zero Type-I error need separate treatment.
+- **Understanding target:** Explain why pure and zero-population nulls remain covered in the nontrivial regime, why a feasible null gives exponent zero, why a strict top-eigenspace threshold gives infinite exponent, and why empty alternatives or exact zero Type-I error need separate treatment. Explain how Bell readout supplies the squared Pauli mean while consuming two specimens, and how the Bell-correlation versus marginal-information tradeoff proves pair optimality only in the stated sufficient region.
 - **Dependencies and story role:** Uses M05, M15, and M23–M26. It tests the theorem's conceptual coverage against all load-bearing boundaries rather than treating singular states as a silent exception.
-- **Conceptual connection:** Rank, threshold position, and the error convention affect different parts of the model; they must not be conflated into one generic “boundary case.”
-- **Source pointers:** Watrous, Chapter 2, §2.1, Chapter 3, §3.1, and Chapter 5 support conventions; [certification — endpoint cases](../science/certification.md#endpoint-cases); [model — exact certification theorem](../science/model.md#exact-certification-theorem); [modular mixtures — support completion](../science/modular_mixtures.md#a-normalized-orbit-when-spectral-populations-vanish).
+- **Conceptual connection:** Rank, threshold position, and the error convention affect different parts of the model; they must not be conflated into one generic “boundary case.” A fixed nonzero hidden bias and sufficient dimension permit a sharp pair-block optimum, whereas sufficiently small bias at fixed dimension can favor one-copy measurement. Unlimited collective access is still a different architecture.
+- **Source pointers:** Watrous, Chapter 2, §2.1, Chapter 3, §3.1, and Chapter 5 support conventions; [certification — endpoint cases](../science/certification.md#endpoint-cases); [model — exact certification theorem](../science/model.md#exact-certification-theorem); [modular mixtures — support completion](../science/modular_mixtures.md#a-normalized-orbit-when-spectral-populations-vanish); [Bell receiver](../science/incompatible_rewards.md#two-copies-a-bell-receiver); [pair tradeoff](../science/incompatible_rewards.md#bell-correlations-limit-marginal-information); [collective endpoint](../science/incompatible_rewards.md#unrestricted-collective-measurement).
 
 ### M28 — A test for too few pulls
 
@@ -250,5 +250,5 @@ The sole educational anchor is John Watrous, *The Theory of Quantum Information*
 - **Central question** Why do collective measurements leave the optimal leading regret coefficient unchanged?
 - **Understanding target** Combine the under-pull test and finite cover with the pinched-mixture bound to obtain polynomial decay below each suboptimal arm's logarithmic pull threshold. Derive the expected regret coefficient and explain why spectral reward readout followed by classical KL-UCB attains it. Use geometric horizons and monotonicity of pull counts for the almost-sure lower bound of an anytime policy.
 - **Dependencies and story role** Integrates M01–M29. M21–M23 give the fixed-sample converse underlying the sequential reduction. M28–M29 adapt its operational inputs and quantify the link to consistency.
-- **Conceptual connection** The same reverse-KL quantity describes two tasks. It sets the certification exponent for a known reference and the leading exploration requirement for a fixed unknown bandit instance. The charged resources are copies or pulls, with storage, readout, and classical computation accounted for separately.
-- **Source pointers** [Scientific reading route](../science/README.md), [adaptive regret](../science/adaptive_regret.md), [examples](../science/examples.md), [resource account](../science/resources.md), and [related work](../references/RELATED_WORK.md).
+- **Conceptual connection** The same reverse-KL quantity describes two tasks with one known reward. It sets the certification exponent for a known reference and the leading exploration requirement for a fixed unknown bandit instance. Contrast these with the incompatible-reward certificate: hiding the improving Pauli creates an exact exponent gain from retaining coherence, without by itself proving a corresponding regret improvement. The charged resources are copies or pulls, with storage, readout, and classical computation accounted for separately.
+- **Source pointers** [Scientific reading route](../science/README.md), [adaptive regret](../science/adaptive_regret.md), [examples](../science/examples.md), [resource account](../science/resources.md), [incompatible rewards](../science/incompatible_rewards.md), and [related work](../references/RELATED_WORK.md).

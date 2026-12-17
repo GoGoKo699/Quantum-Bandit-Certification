@@ -113,3 +113,7 @@ where $`J`$ is the number of distinct active spectral ratios $`p_i/q_i^*`$. The 
 ## Adaptive learning with unknown arms
 
 In the [bandit model](adaptive_regret.md), a classical arm request supplies one independent copy of the corresponding unknown state. Among pointwise-consistent policies with arbitrary quantum memory, spectral KL-UCB attains the optimal leading logarithmic regret. The divergence for each suboptimal arm uses its spectral distribution and the best arm's mean as the threshold. The learning guarantee fixes the instance before sending the horizon to infinity. The [resource account](resources.md) describes what is supplied and counted.
+
+## A distinct certificate with an unknown improving reward
+
+The [incompatible-reward model](incompatible_rewards.md) changes the alternative family to a union of Pauli reward halfspaces. With null $`I/d`$, fixed bias $`a`$ and an unknown fixed IID source satisfying $`\max_{P\neq I}|\mathrm{Tr}(\sigma P)|\geq a`$, one-copy and collective confidence exponents differ by exactly $`d+1`$. The same fixed-error criterion applies, but the set of alternatives is not the original single-reward halfspace. The hidden-reward certificate therefore does not change the spectral equality or the bandit regret law proved above.
